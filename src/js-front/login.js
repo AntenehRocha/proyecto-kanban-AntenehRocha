@@ -1,58 +1,41 @@
 // import axios from "axios";
 
-function obtenerDatos() {
-    try {
-        document.addEventListener("DOMContentLoaded", () => {
-            const botonLogin = document.getElementById('botonEnviar');
+function EnviarDatos() {
+  try {
+    document.addEventListener("DOMContentLoaded", () => {
+      const avisoLogin = document.getElementById("avisoLogin");
+      const botonLogin = document.getElementById("botonEnviar");
 
-            botonLogin.addEventListener('click', (e) => {
-                e.preventDefault();
+      botonLogin.addEventListener("click", (e) => {
+        e.preventDefault();
 
-                const correoElectronico = document.getElementById('correoLogin').value;
-                const password = document.getElementById('passwordLogin').value;
+        const correoElectronico = document.getElementById("correoLogin").value;
+        const password = document.getElementById("passwordLogin").value;
 
-                if (correoElectronico.length < 1) {
-                    return;
-                }
+        axios
+          .post("http://localhost:3000/login", {
+            correo: correoElectronico,
+            password: password,
+          })
+          .then((respuesta) => {
+            if (respuesta.status == 200) {
+              console.log(respuesta.data.mensaje);
+              console.log(respuesta.data);
+              console.log(respuesta.data.usuarioCorreo.correo);
 
-                if (password.length < 1) {
-                    return;
-                }
+              avisoLogin.innerHTML = `<div class="alert alert-success text-center p-3"> Bienvenido ${respuesta.data.usuarioCorreo.correo} </div> `;
+            }
+          })
+          .catch((error) => {
+            console.dir(error.response.data.mensaje);
 
-                function validarEmail(correoElectronico) {
-                    const input = document.createElement('input');
-                    input.type = 'email';
-                    input.value = correoElectronico;
-
-                    const resultado = input.validity.valid;
-
-                    return resultado;
-                }
-
-                const resultado = validarEmail(correoElectronico);
-
-                if (resultado == false) {
-                    return;
-                } else if (resultado == true) {
-                    console.log('el email es valido');
-
-                }
-
-                let usuarioDatos = [];
-
-                usuarioDatos.push('correo', correoElectronico);
-                usuarioDatos.push('password', password);
-
-                axios.post('http://localhost:3000/registrarse', {
-                    correo: correoElectronico,
-                    password: password
-                })
-
-            })
-        })
-    } catch {
-        console.log('no se han podido recoger los datos de login');
-    }
+            avisoLogin.innerHTML = `<div class="alert alert-danger text-center p-3"> El correo ${error.response.data.mensaje} </div> `;
+          });
+      });
+    });
+  } catch {
+    console.log("no se han podido recoger los datos de registro");
+  }
 }
 
-obtenerDatos();
+EnviarDatos();
