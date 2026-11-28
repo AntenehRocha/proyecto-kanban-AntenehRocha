@@ -107,7 +107,13 @@
                         <input class="form-control mb-3" type="email" id="correoLogin" />
                         <label> Contraseña </label>
                         <input class="form-control mb-3" type="password" id="passwordLogin" />
-                        <button class="btn btn-outline-dark mt-3 w-100" id="botonEnviar">Enviar</button>
+                        <div class="d-flex flex-row jutify-content-between align-items-center gap-3"
+                            id="contenedorBotonesFormulario">
+                            <button class="btn btn-outline-dark mt-3 w-100"
+                                id="botonEnviarRegistro">Registrarse</button>
+                            <button class="btn btn-outline-dark mt-3 w-100" id="botonEnviarLogueo">Loguearse</button>
+
+                        </div>
                     </form>
                 </div>
             </div>
@@ -117,6 +123,7 @@
 
 
     <script type="module" src="./js-front/resgistrarse.js"></script>
+    <script type="module" src="./js-front/login.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios@1.21.1/dist/axios.min.js"></script>
 </body>
 

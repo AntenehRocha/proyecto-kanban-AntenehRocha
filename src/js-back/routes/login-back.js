@@ -25,14 +25,25 @@ router.post("/", async (req, res) => {
       [correo],
     );
 
-    console.log(usuarioActual);
+    if (usuarioActual.rows[0]) {
+      console.log(usuarioActual.rows[0].password);
 
-    if (argon2.verify(usuarioActual.password, password)) {
-      console.log("la contraseña introducida es correcta");
+      if (await argon2.verify(usuarioActual.rows[0].password, password)) {
+        console.log("la contraseña introducida es correcta");
+        res.json({
+          status: 200,
+          mensaje: "Se ha iniciado sesion correctamente",
+        });
+      } else {
+        console.log("contraseña incrorrecta");
+        res.status(409).json({ mensaje: "contraseña incorrecta" });
+      }
     } else {
-      console.log("contraseña incrorrecta");
+      console.log("el usuario no existe");
     }
   }
+
+  compararContraseñas();
 });
 
 export default router;

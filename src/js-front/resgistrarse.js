@@ -4,15 +4,16 @@ function EnviarDatos() {
   try {
     document.addEventListener("DOMContentLoaded", () => {
       const avisoLogin = document.getElementById("avisoLogin");
-      const botonLogin = document.getElementById("botonEnviar");
+      const botonRegistro = document.getElementById("botonEnviarRegistro");
 
-      botonLogin.addEventListener("click", (e) => {
+      botonRegistro.addEventListener("click", (e) => {
         e.preventDefault();
 
         const correoElectronico = document.getElementById("correoLogin").value;
         const password = document.getElementById("passwordLogin").value;
 
-        axios.post("http://localhost:3000/registro", {
+        axios
+          .post("http://localhost:3000/registro", {
             correo: correoElectronico,
             password: password,
           })

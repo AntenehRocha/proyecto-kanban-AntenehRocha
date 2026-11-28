@@ -4,7 +4,7 @@ function EnviarDatos() {
   try {
     document.addEventListener("DOMContentLoaded", () => {
       const avisoLogin = document.getElementById("avisoLogin");
-      const botonLogin = document.getElementById("botonEnviar");
+      const botonLogin = document.getElementById("botonEnviarLogueo");
 
       botonLogin.addEventListener("click", (e) => {
         e.preventDefault();
@@ -18,18 +18,12 @@ function EnviarDatos() {
             password: password,
           })
           .then((respuesta) => {
-            if (respuesta.status == 200) {
-              console.log(respuesta.data.mensaje);
-              console.log(respuesta.data);
-              console.log(respuesta.data.usuarioCorreo.correo);
+            console.log(respuesta.data.status);
+            console.log(respuesta.data.mensaje);
 
-              avisoLogin.innerHTML = `<div class="alert alert-success text-center p-3"> Bienvenido ${respuesta.data.usuarioCorreo.correo} </div> `;
+            if (respuesta.data.status == 200) {
+              avisoLogin.innerHTML = `<div class="alert alert-success text-center"> ${respuesta.data.mensaje} </div>`;
             }
-          })
-          .catch((error) => {
-            console.dir(error.response.data.mensaje);
-
-            avisoLogin.innerHTML = `<div class="alert alert-danger text-center p-3"> El correo ${error.response.data.mensaje} </div> `;
           });
       });
     });
