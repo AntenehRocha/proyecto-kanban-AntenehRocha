@@ -1,15 +1,7 @@
 "use strict";
 import { conectarDB } from "../db.js";
-import express from "express";
 import argon2 from "argon2";
-import cors from "cors";
 import { Router } from "express";
-
-const app = express();
-
-app.use(express.json());
-
-app.use(cors());
 
 const router = Router();
 

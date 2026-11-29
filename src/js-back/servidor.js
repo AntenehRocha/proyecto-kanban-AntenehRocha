@@ -3,7 +3,8 @@ import express from "express";
 import cors from "cors";
 import registroRouter from "./routes/registro-back.js";
 import loginRouter from "./routes/login-back.js";
-import sessionUsuario from './routes/session-usuario.js'
+import sessionUsuario from "./routes/session-usuario.js";
+import cerrarSesion from "./routes/cerrar-sesion-back.js";
 import session from "express-session";
 
 const app = express();
@@ -12,8 +13,6 @@ app.use(
   cors({
     origin: "http://localhost:3000",
     credentials: true,
-    methods: ["POST", "GET", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 app.use(
@@ -33,7 +32,8 @@ app.use(express.static("./src/public"));
 
 app.use("/registro", registroRouter);
 app.use("/login", loginRouter);
-app.use('/session', sessionUsuario);
+app.use("/session", sessionUsuario);
+app.use("/cerrarSesion", cerrarSesion);
 
 app.listen(3000, () => {
   console.log("el servidor esta escuchando en el puerto 3000");
