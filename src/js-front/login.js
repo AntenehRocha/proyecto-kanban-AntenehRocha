@@ -13,10 +13,16 @@ function EnviarDatos() {
         const password = document.getElementById("passwordLogin").value;
 
         axios
-          .post("http://localhost:3000/login", {
-            correo: correoElectronico,
-            password: password,
-          })
+          .post(
+            "http://localhost:3000/login",
+            {
+              correo: correoElectronico,
+              password: password,
+            },
+            {
+              withCredentials: true,
+            },
+          )
           .then((respuesta) => {
             console.log(respuesta.data.status);
             console.log(respuesta.data.mensaje);
@@ -24,6 +30,10 @@ function EnviarDatos() {
             if (respuesta.data.status == 200) {
               avisoLogin.innerHTML = `<div class="alert alert-success text-center"> ${respuesta.data.mensaje} </div>`;
             }
+          })
+          .catch((error) => {
+            console.dir(error.response.data.mensaje);
+            avisoLogin.innerHTML = `<div class="alert alert-danger text-center"> ${error.response.data.mensaje} </div>`;
           });
       });
     });

@@ -30,6 +30,8 @@ router.post("/", async (req, res) => {
 
       if (await argon2.verify(usuarioActual.rows[0].password, password)) {
         console.log("la contraseña introducida es correcta");
+        req.session.usuarioId = usuarioActual.rows[0].id;
+        req.session.usuarioCorreo = usuarioActual.rows[0].correo;
         res.json({
           status: 200,
           mensaje: "Se ha iniciado sesion correctamente",
@@ -40,10 +42,11 @@ router.post("/", async (req, res) => {
       }
     } else {
       console.log("el usuario no existe");
+      res.status(409).json({ mensaje: "el usuario no existe" });
     }
   }
 
-  compararContraseñas();
+  await compararContraseñas();
 });
 
 export default router;
