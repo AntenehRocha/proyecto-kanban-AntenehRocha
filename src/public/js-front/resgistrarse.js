@@ -1,5 +1,3 @@
-// import axios from "axios";
-
 function EnviarDatos() {
   try {
     document.addEventListener("DOMContentLoaded", () => {

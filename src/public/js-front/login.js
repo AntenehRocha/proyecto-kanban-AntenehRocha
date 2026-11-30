@@ -1,13 +1,9 @@
-// import axios from "axios";
-
-import { botonesLogin } from "./funciones-comunes.js";
-
 document.addEventListener("DOMContentLoaded", () => {
   axios
     .get("http://localhost:3000/session", {})
     .then((respuesta) => {
       if (respuesta.status == 200) {
-        botonesLogin();
+        console.log("ya hay una sesion actualmente");
       }
     })
     .catch((error) => {
@@ -45,7 +41,7 @@ function EnviarDatos() {
 
             if (respuesta.data.status == 200) {
               avisoLogin.innerHTML = `<div class="alert alert-success text-center"> ${respuesta.data.mensaje} </div>`;
-              botonesLogin();
+              window.location.href = "/tablero";
             }
           })
           .catch((error) => {
