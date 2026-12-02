@@ -29,6 +29,10 @@ app.use(
   }),
 );
 
+app.get("/", (req, res) => {
+  res.redirect("/login.html");
+});
+
 app.use(express.static("./src/public"));
 
 app.use("/registro", registroRouter);
