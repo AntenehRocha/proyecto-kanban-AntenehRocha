@@ -34,6 +34,17 @@ router.post("/", async (req, res) => {
     contraseñaCifrada,
   ]);
 
+  const idUsuarioRegistrado = await conexion.query(
+    `SELECT usuarios.id FROM usuarios WHERE usuarios.correo = $1`,
+    [correo],
+  );
+
+  const crearTablero = await conexion.query(
+    `INSERT INTO tableros (nombre, usuario_id)
+    values($1, $2)`,
+    ["Tablero Predeterminado", idUsuarioRegistrado.rows[0].id],
+  );
+
   console.log(`el usuario "${correo}" ha sido registrado con exito`);
   res.status(200).json({
     mensaje: "usuario registrado correctamente",
