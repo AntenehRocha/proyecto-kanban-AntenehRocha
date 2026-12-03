@@ -12,3 +12,11 @@ CREATE TABLE IF NOT EXISTS tableros (
     columnas JSON DEFAULT '["Ideas", "Por hacer", "En progreso", "Hecho"]',
     usuario_id INT REFERENCES usuarios(id)
 );
+
+CREATE TABLE IF NOT EXISTS tareas (
+    id SERIAL PRIMARY KEY,
+    titulo VARCHAR(50),
+    descripcion TEXT,
+    columna VARCHAR(20) DEFAULT 'Ideas',
+    tablero_id INT REFERENCES tableros(id)
+);

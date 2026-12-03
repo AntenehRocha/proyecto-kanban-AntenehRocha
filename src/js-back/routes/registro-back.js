@@ -45,6 +45,21 @@ router.post("/", async (req, res) => {
     ["Tablero Predeterminado", idUsuarioRegistrado.rows[0].id],
   );
 
+  const buscarTablero = await conexion.query(
+    `SELECT tableros.id FROM tableros WHERE tableros.usuario_id = $1`,
+    [idUsuarioRegistrado.rows[0].id],
+  );
+
+  const crearTarea = await conexion.query(
+    `INSERT INTO tareas (titulo, descripcion, tablero_id)
+    values($1, $2, $3)`,
+    [
+      "Tarea Predeterminada",
+      "Aqui va la descripcion",
+      buscarTablero.rows[0].id,
+    ],
+  );
+
   console.log(`el usuario "${correo}" ha sido registrado con exito`);
   res.status(200).json({
     mensaje: "usuario registrado correctamente",

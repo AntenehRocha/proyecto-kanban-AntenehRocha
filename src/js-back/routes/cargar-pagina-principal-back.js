@@ -30,18 +30,32 @@ router.post("/cargarTablero", async (req, res) => {
         [tableroUsuarioActual.rows[0].id],
       );
 
-      function generarTablero(columnasTablero) {
+      const tareasTablero = await conexion.query(
+        `SELECT tareas.* FROM tareas WHERE tareas.tablero_id = $1`,
+        [tableroUsuarioActual.rows[0].id],
+      );
+
+      function generarTablero(columnasTablero, tareasTablero) {
         let columnasUsuario = "";
         for (const cada_columna of columnasTablero.rows[0].columnas) {
           columnasUsuario += `
-          <section class="d-flex column rounded-5 border p-3">
-          <p> ${cada_columna} </p>
+          <section class="d-flex flex-column bg-light border rounded-4 p-3" style="width: 18rem;">
+          <h2 class="h6 fw-bold text-uppercase text-secondary mb-3">${cada_columna}</h2>
+          <div class="card shadow-sm mb-2">
+          <div class="card-body">
+          <h5 class="card-title">${tareasTablero.rows[0].titulo}</h5>
+          <p class="card-text text-muted small">${tareasTablero.rows[0].descripcion}</p>
+          </div>
+          <div class="card-footer bg-transparent border-0 text-end">
+          <button class="btn btn-sm btn-outline-dark">Compartir</button>
+          </div>
+          </div>
           </section>
           `;
         }
         return columnasUsuario;
       }
-      res.send(generarTablero(columnasTablero));
+      res.send(generarTablero(columnasTablero, tareasTablero));
     } catch {
       console.log("no se ha encontrado el tablero del usuario");
     }
