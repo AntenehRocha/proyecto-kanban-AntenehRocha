@@ -39,17 +39,25 @@ router.post("/cargarTablero", async (req, res) => {
         let columnasUsuario = "";
         for (const cada_columna of columnasTablero.rows[0].columnas) {
           columnasUsuario += `
-          <section class="d-flex flex-column bg-light border rounded-4 p-3" style="width: 18rem;">
+              <section class="d-flex flex-column bg-light border rounded-4 p-3 columnasUsario" style="width: 18rem;">
           <h2 class="h6 fw-bold text-uppercase text-secondary mb-3">${cada_columna}</h2>
-          <div class="card shadow-sm mb-2">
+          `;
+          for (let i = 0; i < tareasTablero.rows.length; i++) {
+            if (tareasTablero.rows[i].columna === cada_columna) {
+              columnasUsuario += `
+          <div class="card shadow-sm mb-2" draggable="true">
           <div class="card-body">
-          <h5 class="card-title">${tareasTablero.rows[0].titulo}</h5>
-          <p class="card-text text-muted small">${tareasTablero.rows[0].descripcion}</p>
+          <h5 class="card-title">${tareasTablero.rows[i].titulo}</h5>
+          <p class="card-text text-muted small">${tareasTablero.rows[i].descripcion}</p>
           </div>
           <div class="card-footer bg-transparent border-0 text-end">
           <button class="btn btn-sm btn-outline-dark">Compartir</button>
           </div>
           </div>
+          `;
+            }
+          }
+          columnasUsuario += `
           </section>
           `;
         }
