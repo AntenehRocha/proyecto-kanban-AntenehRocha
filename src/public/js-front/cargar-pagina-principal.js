@@ -30,10 +30,12 @@ document.addEventListener("DOMContentLoaded", () => {
           const tareaId = cardActual.getAttribute("data-tarea-id");
           const columnaNueva = cada_columna.querySelector("h2").textContent;
 
+          console.log(columnaNueva);
+
           axios
             .post("http://localhost:3000/tablero/actualizarColumna", {
               tareaId: tareaId,
-              columnaDestino: columnaNueva,
+              columnaNueva: columnaNueva,
             })
             .then((respuesta) => {
               console.log(respuesta.data.mensaje);
@@ -47,6 +49,26 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
     });
+
+  const modalCrearTarea = document.getElementById("formularioCrearTarea");
+
+  modalCrearTarea.addEventListener("show.bs.modal", (e) => {
+    const selectDelFormulario = document.getElementById("columnaTareaCrear");
+
+    selectDelFormulario.innerHTML = "";
+
+    axios
+      .post("http://localhost:3000/devolverColumnas", {})
+      .then((respuesta) => {
+        console.log(respuesta.data.columnas);
+
+        for (const cada_columna of respuesta.data.columnas) {
+          selectDelFormulario.innerHTML += `
+        <option> ${cada_columna} </option>
+        `;
+        }
+      });
+  });
 
   const botonCreartarea = document.getElementById("botonTareaCrear");
 
