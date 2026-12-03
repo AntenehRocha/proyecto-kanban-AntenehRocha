@@ -45,7 +45,7 @@ router.post("/cargarTablero", async (req, res) => {
           for (let i = 0; i < tareasTablero.rows.length; i++) {
             if (tareasTablero.rows[i].columna === cada_columna) {
               columnasUsuario += `
-          <div class="card shadow-sm mb-2" draggable="true">
+          <div class="card shadow-sm mb-2" draggable="true" data-tarea-id="${tareasTablero.rows[i].id}">
           <div class="card-body">
           <h5 class="card-title">${tareasTablero.rows[i].titulo}</h5>
           <p class="card-text text-muted small">${tareasTablero.rows[i].descripcion}</p>
@@ -71,6 +71,33 @@ router.post("/cargarTablero", async (req, res) => {
     res
       .status(409)
       .json({ mensaje: "no hay ninguna sesion para cargar el tablero" });
+  }
+});
+
+router.post("/actualizarColumna", async (req, res) => {
+  if (req.session.usuarioId) {
+    const tareaId = req.body.tareaId;
+    const columnaNueva = req.body.columnaNueva;
+
+    async function actualizarColumnaTarea(tareaId, columnaNueva) {
+      try {
+        const conexion = await conectarDB();
+
+        const actualizarColumna = `UPDATE tareas SET columna = $1 WHERE id = $2`;
+
+        await conexion.query(actualizarColumna, [columnaNueva, tareaId]);
+      } catch {
+        console.log("no se ha podido actualizar la columna de la tarea");
+      }
+    }
+
+    await actualizarColumnaTarea(tareaId, columnaNueva);
+
+    res.status(200).json({
+      mensaje: "La columna de la tarea se ha actualizado satisfactoriamente",
+    });
+  } else {
+    res.status(401).json({ mensaje: "No se ha iniciado sesion" });
   }
 });
 

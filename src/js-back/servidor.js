@@ -6,6 +6,7 @@ import loginRouter from "./routes/login-back.js";
 import sessionUsuario from "./routes/session-usuario.js";
 import cerrarSesion from "./routes/cerrar-sesion-back.js";
 import cargarPaginaPrincipal from "./routes/cargar-pagina-principal-back.js";
+import crearTarea from "./routes/crear-tareas.js";
 import session from "express-session";
 
 const app = express();
@@ -41,6 +42,7 @@ app.use("/session", sessionUsuario);
 app.use("/cerrarSesion", cerrarSesion);
 app.use("/tablero", cargarPaginaPrincipal);
 //app.use('/cargarTablero', cargarPaginaPrincipal);
+app.use("/crearTarea", crearTarea);
 
 app.listen(3000, () => {
   console.log("el servidor esta escuchando en el puerto 3000");

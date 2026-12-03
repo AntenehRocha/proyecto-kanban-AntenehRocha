@@ -26,7 +26,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
         cada_columna.addEventListener("drop", (e) => {
           cada_columna.appendChild(cardActual);
+
+          const tareaId = cardActual.getAttribute("data-tarea-id");
+          const columnaNueva = cada_columna.querySelector("h2").textContent;
+
+          axios
+            .post("http://localhost:3000/tablero/actualizarColumna", {
+              tareaId: tareaId,
+              columnaDestino: columnaNueva,
+            })
+            .then((respuesta) => {
+              console.log(respuesta.data.mensaje);
+
+              if (respuesta.status === 200) {
+                console.log(
+                  `la tarea con ID ${tareaId} se ha movido a la columna ${columnaNueva}`,
+                );
+              }
+            });
         });
       }
     });
+
+  const botonCreartarea = document.getElementById("botonTareaCrear");
+
+  botonCreartarea.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const nombreTarea = document.getElementById("nombreTareaCrear").value;
+    const columnaTarea = document.getElementById("columnaTareaCrear").value;
+    const descripcionTarea = document.getElementById(
+      "descripcionTareaCrear",
+    ).value;
+
+    axios
+      .post("http://localhost:3000/crearTarea", {
+        nombreTarea: nombreTarea,
+        columnaTarea: columnaTarea,
+        descripcionTarea: descripcionTarea,
+      })
+      .then((respuesta) => {
+        console.log(respuesta.data.mensaje);
+
+        if (respuesta.status === 200) {
+          window.location.href = "http://localhost:3000/tablero";
+        }
+      });
+  });
 });
