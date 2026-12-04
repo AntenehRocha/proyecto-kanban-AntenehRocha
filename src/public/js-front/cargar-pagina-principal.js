@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   axios
-    .post("http://localhost:3000/tablero/cargarTablero", {})
+    .post("/tablero/cargarTablero", {})
     .then((respuesta) => {
       const htmlTablero = respuesta.data;
 
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
           console.log(columnaNueva);
 
           axios
-            .post("http://localhost:3000/tablero/actualizarColumna", {
+            .post("/tablero/actualizarColumna", {
               tareaId: tareaId,
               columnaNueva: columnaNueva,
             })
@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
     selectDelFormulario.innerHTML = "";
 
     axios
-      .post("http://localhost:3000/devolverColumnas", {})
+      .post("/devolverColumnas", {})
       .then((respuesta) => {
         console.log(respuesta.data.columnas);
 
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ).value;
 
     axios
-      .post("http://localhost:3000/crearTarea", {
+      .post("/crearTarea", {
         nombreTarea: nombreTarea,
         columnaTarea: columnaTarea,
         descripcionTarea: descripcionTarea,
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log(respuesta.data.mensaje);
 
         if (respuesta.status === 200) {
-          window.location.href = "http://localhost:3000/tablero";
+          window.location.href = "/tablero";
         }
       });
   });

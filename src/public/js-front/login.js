@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   axios
-    .get("http://localhost:3000/session", {})
+    .get("/session", {})
     .then((respuesta) => {
       if (respuesta.status == 200) {
         console.log("ya hay una sesion actualmente");
@@ -26,7 +26,7 @@ function EnviarDatos() {
 
         axios
           .post(
-            "http://localhost:3000/login",
+            "/login",
             {
               correo: correoElectronico,
               password: password,

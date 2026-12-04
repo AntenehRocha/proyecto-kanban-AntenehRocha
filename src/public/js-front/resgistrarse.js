@@ -11,7 +11,7 @@ function EnviarDatos() {
         const password = document.getElementById("passwordLogin").value;
 
         axios
-          .post("http://localhost:3000/registro", {
+          .post("/registro", {
             correo: correoElectronico,
             password: password,
           })

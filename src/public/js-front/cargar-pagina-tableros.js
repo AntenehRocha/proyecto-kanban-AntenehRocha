@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   axios
-    .post("http://localhost:3000/paginaTableros/devolverTableros", {})
+    .post("/paginaTableros/devolverTableros", {})
     .then((respuesta) => {
       console.log(respuesta.data);
       const tableros = respuesta.data.tableros;
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
           console.log(idTableroClickado);
 
           axios
-            .post("http://localhost:3000/elegirTablero", {
+            .post("/elegirTablero", {
               idTablero: idTableroClickado,
             })
             .then((respuesta) => {
