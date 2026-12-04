@@ -41,7 +41,7 @@ function EnviarDatos() {
 
             if (respuesta.data.status == 200) {
               avisoLogin.innerHTML = `<div class="alert alert-success text-center"> ${respuesta.data.mensaje} </div>`;
-              window.location.href = "/tablero";
+              window.location.href = "/paginaTableros";
             }
           })
           .catch((error) => {

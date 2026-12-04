@@ -8,6 +8,8 @@ import cerrarSesion from "./routes/cerrar-sesion-back.js";
 import cargarPaginaPrincipal from "./routes/cargar-pagina-principal-back.js";
 import crearTarea from "./routes/crear-tareas.js";
 import devolverColumnas from "./routes/devolver-columnas.js";
+import paginaTableros from "./routes/cargar-pagina-tableros-back.js";
+import elegirTablero from "./routes/tablero-elegido.js";
 import session from "express-session";
 
 const app = express();
@@ -45,6 +47,8 @@ app.use("/tablero", cargarPaginaPrincipal);
 //app.use('/cargarTablero', cargarPaginaPrincipal);
 app.use("/crearTarea", crearTarea);
 app.use("/devolverColumnas", devolverColumnas);
+app.use("/paginaTableros", paginaTableros);
+app.use("/elegirTablero", elegirTablero);
 
 app.listen(3000, () => {
   console.log("el servidor esta escuchando en el puerto 3000");
