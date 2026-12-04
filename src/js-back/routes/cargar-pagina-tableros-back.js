@@ -30,4 +30,34 @@ router.post("/devolverTableros", async (req, res) => {
   }
 });
 
+router.post("/crearTablero", async (req, res) => {
+  if (req.session.usuarioId) {
+    try {
+      const nombreTablero = req.body.nombre;
+
+      async function crearTablero(nombreTablero) {
+        const conexion = await conectarDB();
+
+        const crearTablero = `INSERT INTO tableros (nombre, usuario_id) VALUES ($1, $2)`;
+
+        await conexion.query(crearTablero, [
+          nombreTablero,
+          req.session.usuarioId,
+        ]);
+      }
+
+      await crearTablero(nombreTablero);
+
+      res.json({
+        status: 200,
+        mensaje: "el tablero se ha creado correctamente",
+      });
+    } catch {
+      console.log("no se ha podido crear el tablero");
+    }
+  } else {
+    console.log("no estas logueado");
+  }
+});
+
 export default router;

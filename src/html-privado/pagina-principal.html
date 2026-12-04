@@ -13,7 +13,7 @@
 </head>
 
 <body>
-    <header class="navbar nav flex-row justify-content-end align-items-center text-center border-bottom">
+    <header class="navbar nav flex-wrap justify-content-center gap-3 align-items-center text-center border-bottom">
         <button class="btn btn-outline-dark mx-5" type="button" data-bs-toggle="modal"
             data-bs-target="#formularioCrearTarea" id="crearTarea">
             Crear tarea
@@ -23,7 +23,8 @@
         </button>
     </header>
 
-    <main class="container d-flex flex-row gap-5 mt-5" id="mainTablero"></main>
+    <main class="container d-flex flex-wrap gap-3 my-5 justify-content-center align-items-center" id="mainTablero">
+    </main>
 
     <!-- Modal crear tarea -->
 
@@ -36,7 +37,7 @@
                         <input class="form-control" id="nombreTareaCrear" type="text" />
                         <label for=""> Columna de la tarea </label>
                         <select class="form-select" id="columnaTareaCrear">
-                            
+
                         </select>
                         <label for=""> Descripcion de la tarea </label>
                         <input class="form-control" id="descripcionTareaCrear" type="text" />
