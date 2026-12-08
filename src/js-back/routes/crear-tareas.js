@@ -24,7 +24,7 @@ router.post("/", async (req, res) => {
           nombreTarea,
           columnaTarea,
           descripcionTarea,
-          req.session.usuarioId,
+          req.session.idTablero,
         ]);
       } catch {
         console.log("no se ha podido crear la tarea");

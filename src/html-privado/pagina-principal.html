@@ -13,14 +13,18 @@
 </head>
 
 <body>
-    <header class="navbar nav flex-wrap justify-content-center gap-3 align-items-center text-center border-bottom">
-        <button class="btn btn-outline-dark mx-5" type="button" data-bs-toggle="modal"
-            data-bs-target="#formularioCrearTarea" id="crearTarea">
-            Crear tarea
-        </button>
-        <button class="btn btn-outline-dark mx-5" id="cerrarSesion">
-            Cerrar sesion
-        </button>
+    <header class="navbar navbar-expand-lg bg-light border-bottom">
+        <div class="container">
+            <a class="navbar-brand" href="/paginaTableros"> Tablero Kanban </a>
+            <a href="/paginaTableros" class="nav-link"> Mis tableros </a>
+            <button class="btn btn-outline-dark mx-5" type="button" data-bs-toggle="modal"
+                data-bs-target="#formularioCrearTarea" id="crearTarea">
+                Crear tarea
+            </button>
+            <button class="btn btn-outline-dark mx-5" id="cerrarSesion">
+                Cerrar sesion
+            </button>
+        </div>
     </header>
 
     <main class="container d-flex flex-wrap gap-3 my-5 justify-content-center align-items-center" id="mainTablero">

@@ -39,6 +39,9 @@ router.post("/", async (req, res) => {
     [correo],
   );
 
+  /**
+   * 
+
   const crearTablero = await conexion.query(
     `INSERT INTO tableros (nombre, usuario_id)
     values($1, $2)`,
@@ -59,6 +62,8 @@ router.post("/", async (req, res) => {
       buscarTablero.rows[0].id,
     ],
   );
+
+  */
 
   console.log(`el usuario "${correo}" ha sido registrado con exito`);
   res.status(200).json({

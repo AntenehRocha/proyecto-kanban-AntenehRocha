@@ -13,20 +13,26 @@
 </head>
 
 <body>
+    <header class="navbar navbar-expand-lg bg-light border-bottom">
+        <div class="container">
+            <a class="navbar-brand" href="/paginaTableros"> Tablero Kanban </a>
+            <a href="/paginaTableros" class="nav-link" id="enlaceMisTableros"> Mis tableros </a>
+        </div>
+    </header>
     <main class="d-flex align-items-center justify-content-center text-center h-100 my-5 w-100">
         <div class="d-flex flex-column align-items-center justify-content-center text-center">
             <div id="avisoLogin"></div>
             <form class="formularioLogin">
                 <label> Correo Electronico </label>
-                <input class="form-control mb-3" type="email" id="correoLogin" />
+                <input class="form-control mb-3" type="email" id="correoLogin" required />
                 <label> Contraseña </label>
-                <input class="form-control mb-3" type="password" id="passwordLogin" />
+                <input class="form-control mb-3" type="password" id="passwordLogin" required />
                 <div class="d-flex flex-row jutify-content-between align-items-center gap-3"
                     id="contenedorBotonesFormulario">
-                    <button class="btn btn-outline-dark mt-3 w-100" id="botonEnviarRegistro">
+                    <button class="btn btn-outline-dark mt-3 w-100" type="submit" id="botonEnviarRegistro">
                         Registrarse
                     </button>
-                    <button class="btn btn-outline-dark mt-3 w-100" id="botonEnviarLogueo">
+                    <button class="btn btn-outline-dark mt-3 w-100" type="submit" id="botonEnviarLogueo">
                         Loguearse
                     </button>
                 </div>

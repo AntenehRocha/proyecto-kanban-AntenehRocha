@@ -9,6 +9,7 @@ router.get("/", (req, res) => {
       root: "./src/html-privado",
     });
   } else {
+    //res.json({ status: 401, mensaje: "debes iniciar sesion para acceder a tus tableros" });
     res.redirect("/login.html");
   }
 });
@@ -25,7 +26,7 @@ router.post("/devolverTableros", async (req, res) => {
       ]);
 
       res.json({ status: 200, tableros: tableros.rows });
-    } catch {}
+    } catch { }
   } else {
   }
 });
