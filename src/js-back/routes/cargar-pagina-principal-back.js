@@ -75,7 +75,7 @@ router.post("/cargarTablero", async (req, res) => {
           <p class="card-text text-muted small">${tareasTableroElegido.rows[i].descripcion}</p>
           </div>
           <div class="card-footer bg-transparent border-0 text-end">
-          <button class="btn btn-sm btn-outline-dark">Compartir</button>
+          <button class="btn btn-sm btn-outline-dark" id="botonCompartirTarea" data-tarea-id="${tareasTableroElegido.rows[i].id}" data-bs-toggle="modal" data-bs-target="#formularioCompartirTarea">Compartir</button>
           </div>
           </div>
           `;

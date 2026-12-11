@@ -10,6 +10,8 @@ import crearTarea from "./routes/crear-tareas.js";
 import devolverColumnas from "./routes/devolver-columnas.js";
 import paginaTableros from "./routes/cargar-pagina-tableros-back.js";
 import elegirTablero from "./routes/tablero-elegido.js";
+import compartirTarea from "./routes/compartir-tarea.js";
+import obtenerCorreos from "./routes/devolver-correos.js";
 import session from "express-session";
 
 const app = express();
@@ -49,6 +51,8 @@ app.use("/crearTarea", crearTarea);
 app.use("/devolverColumnas", devolverColumnas);
 app.use("/paginaTableros", paginaTableros);
 app.use("/elegirTablero", elegirTablero);
+app.use("/compartirTarea", compartirTarea);
+app.use("/obtenerCorreos", obtenerCorreos);
 
 app.listen(3000, () => {
   console.log("el servidor esta escuchando en el puerto 3000");
